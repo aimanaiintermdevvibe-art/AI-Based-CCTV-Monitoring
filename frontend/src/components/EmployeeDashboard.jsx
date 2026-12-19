@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { exportUrl } from "../api.js";
 import EventLog from "./EventLog.jsx";
 import EmployeeProfile from "./EmployeeProfile.jsx";
+import Overview from "./Overview.jsx";
 import { Lanes, Meter, SegmentedBar, StackedRows, StatTile, TimeAreaChart } from "./charts.jsx";
 import { ACTS, ACT_COLORS, ACT_LABELS, Card, DESK_COLORS, Empty, Legend, STATUS, fmtDuration } from "./ui.jsx";
 import { Avatar, EMP_STATE_COLORS, StatusPill } from "./people.jsx";
@@ -21,7 +22,7 @@ const ACT_SERIES = ACTS.map((k) => ({ key: k, label: ACT_LABELS[k], color: ACT_C
 const ACT_LEGEND = ACTS.map((k) => [ACT_LABELS[k], ACT_COLORS[k]]);
 const EMP_LEGEND = [["Working", EMP_STATE_COLORS.working], ["Idle", EMP_STATE_COLORS.idle], ["Away", EMP_STATE_COLORS.away]];
 
-export default function EmployeeDashboard({ view, videoPanel, exportId }) {
+export default function EmployeeDashboard({ view, videoPanel, exportId, onReplay, notify }) {
   const [openId, setOpenId] = useState(null);
   const k = view?.kpis || {};
   const series = view?.series || [];
@@ -61,6 +62,9 @@ export default function EmployeeDashboard({ view, videoPanel, exportId }) {
 
   return (
     <div className="grid gap-4">
+      {/* ---- overview: 4 video tiles */}
+      <Overview onSelect={onReplay} notify={notify} />
+
       {/* ---- live view + KPIs */}
       <div className="grid gap-4 grid-cols-1 xl:grid-cols-12">
         <div className="xl:col-span-8 min-w-0">{videoPanel}</div>
