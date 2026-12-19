@@ -101,6 +101,30 @@ export default function App() {
   useEffect(() => store("cctv.settings", settings), [settings]);
 
   const [demo, setDemo] = useState(false);
+  const [demoSession, setDemoSession] = useState(null);
+  const demoTimerRef = useRef(null);
+
+  const startDemoSim = useCallback(() => {
+    if (demoTimerRef.current) clearInterval(demoTimerRef.current);
+    const steps = 60;
+    let step = 0;
+    setDemoSession({ id: "demo", status: "running", source_type: "file", module, progress: 0, fps: video?.fps || 25 });
+    demoTimerRef.current = setInterval(() => {
+      step++;
+      if (step >= steps) {
+        clearInterval(demoTimerRef.current);
+        demoTimerRef.current = null;
+        setDemoSession((s) => ({ ...s, status: "completed", progress: 1 }));
+      } else {
+        setDemoSession((s) => ({ ...s, progress: step / steps }));
+      }
+    }, 50);
+  }, [module, video]);
+
+  const stopDemoSim = useCallback(() => {
+    if (demoTimerRef.current) { clearInterval(demoTimerRef.current); demoTimerRef.current = null; }
+    setDemoSession((s) => s ? { ...s, status: "stopped" } : null);
+  }, []);
 
   const onOverviewSelect = useCallback((tileId) => {
     const tile = DEMO_OVERVIEW.find((t) => t.id === tileId);
@@ -198,10 +222,7 @@ export default function App() {
 
   // ---------------------------------------------------------------- actions
   const start = async () => {
-    if (demo) {
-      notify("Demo mode — live analysis requires a running backend server.", "info");
-      return;
-    }
+    if (demo) { startDemoSim(); return; }
     setBusy(true);
     setHasFrame(false);
     try {
@@ -224,6 +245,7 @@ export default function App() {
   };
 
   const stop = async () => {
+    if (demo) { stopDemoSim(); return; }
     if (!session) return;
     try {
       await api.stopSession(session.id);
@@ -255,7 +277,6 @@ export default function App() {
     const f = e.target.files && e.target.files[0];
     e.target.value = "";
     if (!f) return;
-    if (demo) { notify("Demo mode — uploads require a running backend server.", "info"); return; }
     setUpload(0);
     try {
       const meta = await uploadVideo(f, setUpload);
@@ -273,7 +294,6 @@ export default function App() {
   };
 
   const deleteVideo = async () => {
-    if (demo) { notify("Demo mode — requires a running backend server.", "info"); return; }
     if (!video || video.sample) return;
     if (!window.confirm(`Delete the uploaded video "${video.name}"?`)) return;
     try {
@@ -286,10 +306,9 @@ export default function App() {
   };
 
   const openZones = async () => {
-    if (demo) { notify("Demo mode — zone editing requires a running backend server.", "info"); return; }
     if (source === "file") {
       if (!video) return notify("Choose a video first.", "error");
-      setZoneImage(`${thumbUrl(video.id)}?t=${Date.now()}`);
+      setZoneImage(demo ? video.thumb : `${thumbUrl(video.id)}?t=${Date.now()}`);
       setModal("zones");
       return;
     }
@@ -312,8 +331,9 @@ export default function App() {
 
   const switchModule = async (m) => {
     if (m === module) return;
-    if (isActive) {
-      // a replay can simply be stopped; a running analysis is stopped by the user
+    if (demo && demoSession && ACTIVE.includes(demoSession.status)) {
+      stopDemoSim();
+    } else if (isActive) {
       if (session.source_type !== "replay")
         return notify("Stop the current analysis first.", "error");
       try {
@@ -324,26 +344,27 @@ export default function App() {
     }
     setModule(m);
     setSessionId(null);
+    setDemoSession(null);
     setHasFrame(false);
   };
 
   // ---------------------------------------------------------------- render
   const exportId = session ? session.replay_of || session.id : null;
-  const sessionModule = session?.module || module;
+  const effectiveSession = demo ? demoSession : session;
+  const effectiveIsActive = effectiveSession && ACTIVE.includes(effectiveSession.status);
+  const sessionModule = effectiveSession?.module || module;
   const view = sessionId && session ? live : null;
   const modelsReady = health?.models?.state === "ready";
   const modelErrors = health?.models
     ? Object.values(health.models.errors || {})
     : [];
 
-  const demoVideo = demo && video ? { ...video, thumb: video.thumb } : null;
-
   const videoPanel = (
     <VideoPanel
       imgRef={imgRef}
-      session={view ? session : null}
-      progress={view ? view.progress : 0}
-      fps={view ? view.fps : 0}
+      session={demo ? demoSession : (view ? session : null)}
+      progress={demo ? (demoSession?.progress || 0) : (view ? view.progress : 0)}
+      fps={demo ? (demoSession?.fps || 0) : (view ? view.fps : 0)}
       source={source}
       video={video}
       hasFrame={hasFrame}
@@ -534,35 +555,35 @@ export default function App() {
             {module === "employee" && (
               <button
                 className="btn btn-ghost"
-                onClick={() => demo ? notify("Demo mode — employee management requires a running backend.", "info") : setModal("employees")}
+                onClick={() => setModal("employees")}
               >
                 <IconUsers size={15} /> Employees
               </button>
             )}
             <button
               className="btn btn-ghost"
-              onClick={() => demo ? notify("Demo mode — settings require a running backend.", "info") : setModal("settings")}
+              onClick={() => setModal("settings")}
               disabled={!defaults}
             >
               <IconSettings size={15} /> Settings
             </button>
             <button
               className="btn btn-ghost"
-              onClick={() => demo ? notify("Demo mode — history requires a running backend.", "info") : setModal("history")}
+              onClick={() => setModal("history")}
             >
               <IconHistory size={15} /> History
             </button>
             <div className="ml-auto flex items-center gap-2">
-              {session && !isActive && session.status !== "error" && (
+              {effectiveSession && !effectiveIsActive && effectiveSession.status !== "error" && (
                 <button
                   className="btn"
                   disabled={busy}
-                  onClick={() => replay(session.replay_of || session.id)}
+                  onClick={() => demo ? startDemoSim() : replay(session.replay_of || session.id)}
                 >
                   <IconReplay size={15} /> Replay
                 </button>
               )}
-              {isActive ? (
+              {effectiveIsActive ? (
                 <button
                   className="btn btn-danger min-w-[104px] justify-center"
                   onClick={stop}

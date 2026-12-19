@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "../api.js";
+import { DEMO_EMPLOYEES } from "../demoData.js";
 import { Empty, Modal } from "./ui.jsx";
 import { Avatar } from "./people.jsx";
 import { IconTrash } from "./Icons.jsx";
@@ -12,7 +13,7 @@ export default function EmployeesModal({ onClose, notify, onSaved }) {
     api
       .employees()
       .then(setList)
-      .catch((e) => notify(e.message, "error"));
+      .catch(() => setList(DEMO_EMPLOYEES.map((e) => ({ ...e, code: `EMP-${e.id.slice(1)}`, department: "Operations" }))));
   }, [notify]);
 
   const set = (i, k, v) => setList((l) => l.map((e, j) => (j === i ? { ...e, [k]: v } : e)));

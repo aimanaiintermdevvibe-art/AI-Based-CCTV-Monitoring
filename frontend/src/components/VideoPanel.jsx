@@ -22,9 +22,11 @@ export default function VideoPanel({ imgRef, session, progress, fps, source, vid
   else if (status === "stopped") badge = ["stopped", "Stopped"];
   else if (status === "error") badge = ["error", "Error"];
 
-  const showFrame = !!session && hasFrame;
+  const showFrame = !demo && !!session && hasFrame;
+  const showDemo = demo && demoFrame;
   const showProgress = session && session.source_type !== "webcam" && ["running", "replay", "completed", "stopped"].includes(status);
   const preparing = session && (status === "loading" || status === "starting");
+  const idle = !showFrame && !showDemo;
 
   return (
     <section className="card overflow-hidden flex flex-col">
@@ -48,9 +50,10 @@ export default function VideoPanel({ imgRef, session, progress, fps, source, vid
       </header>
       <div className="relative w-full bg-[#0b1324]" style={{ aspectRatio: "16 / 9" }}>
         <img ref={imgRef} alt="Annotated video" className={`absolute inset-0 w-full h-full object-contain ${showFrame ? "" : "hidden"}`} />
-        {!showFrame && demo && demoFrame ? (
+        {showDemo && (
           <img src={demoFrame} alt="Analysis preview" className="absolute inset-0 w-full h-full object-contain" />
-        ) : !showFrame && (
+        )}
+        {idle && (
           <div className="absolute inset-0 flex items-center justify-center">
             {source === "file" && video ? (
               <>

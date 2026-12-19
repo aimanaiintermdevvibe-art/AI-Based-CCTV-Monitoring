@@ -34,7 +34,7 @@ export default function ZoneEditor({ module, zonesKey, imageUrl, onClose, onSave
     api
       .zones(zonesKey)
       .then(setZones)
-      .catch((e) => notify(e.message, "error"));
+      .catch(() => setZones({ workstations: [], restricted: [], slots: [], gates: [] }));
     api
       .employees()
       .then(setRoster)
