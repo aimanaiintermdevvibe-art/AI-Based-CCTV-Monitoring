@@ -1,13 +1,13 @@
 export const DEMO_VIDEOS = [
-  { id: "s_901da9171c", name: "Bank branch · customer service desks", sample: true, module: "employee", fps: 25, frames: 855, width: 1280, height: 720, duration: 34.2, thumb: "/demo_thumb_bank.jpg" },
-  { id: "s_b67122794e", name: "Contact centre · 6 workstations", sample: true, module: "employee", fps: 25, frames: 497, width: 1280, height: 720, duration: 19.9, thumb: "/demo_thumb_contact.jpg" },
-  { id: "s_9479bc8bf2", name: "Manager's office · steps away and returns", sample: true, module: "employee", fps: 25, frames: 871, width: 1280, height: 720, duration: 34.8, thumb: "/demo_thumb_manager.jpg" },
-  { id: "s_899a400359", name: "Office · employee idle at desk", sample: true, module: "employee", fps: 25, frames: 1619, width: 1366, height: 720, duration: 64.8, thumb: "/demo_thumb_idle.jpg" },
-  { id: "s_e8ae9fb35d", name: "Service counter · staff and customers", sample: true, module: "employee", fps: 25, frames: 884, width: 2048, height: 1080, duration: 35.4, thumb: "/demo_thumb_service.jpg" },
-  { id: "s_6b162e7412", name: "Work floor · restricted area alerts", sample: true, module: "employee", fps: 59.94, frames: 4548, width: 1920, height: 1080, duration: 75.9, thumb: "/demo_thumb_workfloor.jpg" },
-  { id: "s_1473586a27", name: "Open-plan office · employee arrives", sample: true, module: "employee", fps: 25, frames: 685, width: 1366, height: 720, duration: 27.4, thumb: "/demo_thumb_contact.jpg" },
-  { id: "s_12f1b7ce77", name: "Karachi road · Pakistani number plates", sample: true, module: "parking", fps: 29.97, frames: 383, width: 1920, height: 1080, duration: 12.8, thumb: "/demo_thumb_workfloor.jpg" },
-  { id: "s_e7aadcb4c8", name: "Parking garage exit · ANPR and bay occupancy", sample: true, module: "parking", fps: 59.94, frames: 1098, width: 1920, height: 1080, duration: 18.3, thumb: "/demo_thumb_bank.jpg" },
+  { id: "s_901da9171c", name: "Bank branch · customer service desks", sample: true, module: "employee", fps: 25, frames: 855, width: 1280, height: 720, duration: 34.2, thumb: "/demo_thumb_bank.jpg", annotated: "/demo_service.jpg" },
+  { id: "s_b67122794e", name: "Contact centre · 6 workstations", sample: true, module: "employee", fps: 25, frames: 497, width: 1280, height: 720, duration: 19.9, thumb: "/demo_thumb_contact.jpg", annotated: "/demo_manager.jpg" },
+  { id: "s_9479bc8bf2", name: "Manager's office · steps away and returns", sample: true, module: "employee", fps: 25, frames: 871, width: 1280, height: 720, duration: 34.8, thumb: "/demo_thumb_manager.jpg", annotated: "/demo_idle.jpg" },
+  { id: "s_899a400359", name: "Office · employee idle at desk", sample: true, module: "employee", fps: 25, frames: 1619, width: 1366, height: 720, duration: 64.8, thumb: "/demo_thumb_idle.jpg", annotated: "/demo_idle.jpg" },
+  { id: "s_e8ae9fb35d", name: "Service counter · staff and customers", sample: true, module: "employee", fps: 25, frames: 884, width: 2048, height: 1080, duration: 35.4, thumb: "/demo_thumb_service.jpg", annotated: "/demo_service.jpg" },
+  { id: "s_6b162e7412", name: "Work floor · restricted area alerts", sample: true, module: "employee", fps: 59.94, frames: 4548, width: 1920, height: 1080, duration: 75.9, thumb: "/demo_thumb_workfloor.jpg", annotated: "/demo_workfloor.jpg" },
+  { id: "s_1473586a27", name: "Open-plan office · employee arrives", sample: true, module: "employee", fps: 25, frames: 685, width: 1366, height: 720, duration: 27.4, thumb: "/demo_thumb_contact.jpg", annotated: "/demo_manager.jpg" },
+  { id: "s_12f1b7ce77", name: "Karachi road · Pakistani number plates", sample: true, module: "parking", fps: 29.97, frames: 383, width: 1920, height: 1080, duration: 12.8, thumb: "/demo_thumb_workfloor.jpg", annotated: "/demo_workfloor.jpg" },
+  { id: "s_e7aadcb4c8", name: "Parking garage exit · ANPR and bay occupancy", sample: true, module: "parking", fps: 59.94, frames: 1098, width: 1920, height: 1080, duration: 18.3, thumb: "/demo_thumb_bank.jpg", annotated: "/demo_service.jpg" },
 ];
 
 export const DEMO_HEALTH = {

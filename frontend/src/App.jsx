@@ -101,12 +101,10 @@ export default function App() {
   useEffect(() => store("cctv.settings", settings), [settings]);
 
   const [demo, setDemo] = useState(false);
-  const [demoFrameSrc, setDemoFrameSrc] = useState("/demo_service.jpg");
 
   const onOverviewSelect = useCallback((tileId) => {
     const tile = DEMO_OVERVIEW.find((t) => t.id === tileId);
     if (!tile) return;
-    setDemoFrameSrc(tile.annotated);
     setSelected((s) => ({ ...s, employee: tile.videoId }));
   }, []);
 
@@ -351,7 +349,7 @@ export default function App() {
       hasFrame={hasFrame}
       title={source === "webcam" ? "Webcam" : video?.name}
       demo={demo}
-      demoFrame={demo ? demoFrameSrc : null}
+      demoFrame={demo && video ? video.annotated : null}
     />
   );
 
