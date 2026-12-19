@@ -72,8 +72,8 @@ export const DEMO_VIEW = {
 };
 
 export const DEMO_OVERVIEW = [
-  { id: "demo_1", name: "Bank branch · customer service desks", frame: "/demo_thumb_bank.jpg", annotated: "/demo_service.jpg", people: 3, badge: "team recording" },
-  { id: "demo_2", name: "Contact centre · 6 workstations", frame: "/demo_thumb_contact.jpg", annotated: "/demo_manager.jpg", people: 2, badge: "team recording" },
-  { id: "demo_3", name: "Manager's office", frame: "/demo_thumb_manager.jpg", annotated: "/demo_idle.jpg", people: 1, badge: "team recording" },
-  { id: "demo_4", name: "Work floor · restricted area", frame: "/demo_thumb_workfloor.jpg", annotated: "/demo_workfloor.jpg", people: 2, badge: "public video" },
+  { id: "demo_1", videoId: "s_901da9171c", name: "Bank branch · customer service desks", frame: "/demo_thumb_bank.jpg", annotated: "/demo_service.jpg", people: 3, badge: "team recording" },
+  { id: "demo_2", videoId: "s_b67122794e", name: "Contact centre · 6 workstations", frame: "/demo_thumb_contact.jpg", annotated: "/demo_manager.jpg", people: 2, badge: "team recording" },
+  { id: "demo_3", videoId: "s_9479bc8bf2", name: "Manager's office", frame: "/demo_thumb_manager.jpg", annotated: "/demo_idle.jpg", people: 1, badge: "team recording" },
+  { id: "demo_4", videoId: "s_6b162e7412", name: "Work floor · restricted area", frame: "/demo_thumb_workfloor.jpg", annotated: "/demo_workfloor.jpg", people: 2, badge: "public video" },
 ];

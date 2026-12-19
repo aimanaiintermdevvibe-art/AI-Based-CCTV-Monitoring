@@ -22,7 +22,7 @@ const ACT_SERIES = ACTS.map((k) => ({ key: k, label: ACT_LABELS[k], color: ACT_C
 const ACT_LEGEND = ACTS.map((k) => [ACT_LABELS[k], ACT_COLORS[k]]);
 const EMP_LEGEND = [["Working", EMP_STATE_COLORS.working], ["Idle", EMP_STATE_COLORS.idle], ["Away", EMP_STATE_COLORS.away]];
 
-export default function EmployeeDashboard({ view, videoPanel, exportId, demo }) {
+export default function EmployeeDashboard({ view, videoPanel, exportId, demo, onOverviewSelect }) {
   const [openId, setOpenId] = useState(null);
   const k = view?.kpis || {};
   const series = view?.series || [];
@@ -62,7 +62,7 @@ export default function EmployeeDashboard({ view, videoPanel, exportId, demo }) 
 
   return (
     <div className="grid gap-4">
-      {demo && <Overview />}
+      {demo && <Overview onSelect={onOverviewSelect} />}
 
       {/* ---- live view + KPIs */}
       <div className="grid gap-4 grid-cols-1 xl:grid-cols-12">

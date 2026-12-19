@@ -11,7 +11,7 @@ import HistoryModal from "./components/HistoryModal.jsx";
 import EmployeesModal from "./components/EmployeesModal.jsx";
 import CameraWall from "./components/CameraWall.jsx";
 import { Toasts } from "./components/ui.jsx";
-import { DEMO_VIDEOS, DEMO_HEALTH, DEMO_VIEW } from "./demoData.js";
+import { DEMO_VIDEOS, DEMO_HEALTH, DEMO_VIEW, DEMO_OVERVIEW } from "./demoData.js";
 import {
   IconCamera,
   IconCar,
@@ -101,6 +101,14 @@ export default function App() {
   useEffect(() => store("cctv.settings", settings), [settings]);
 
   const [demo, setDemo] = useState(false);
+  const [demoFrameSrc, setDemoFrameSrc] = useState("/demo_service.jpg");
+
+  const onOverviewSelect = useCallback((tileId) => {
+    const tile = DEMO_OVERVIEW.find((t) => t.id === tileId);
+    if (!tile) return;
+    setDemoFrameSrc(tile.annotated);
+    setSelected((s) => ({ ...s, employee: tile.videoId }));
+  }, []);
 
   // ---------------------------------------------------------------- loading
   const refreshVideos = useCallback(async () => {
@@ -343,7 +351,7 @@ export default function App() {
       hasFrame={hasFrame}
       title={source === "webcam" ? "Webcam" : video?.name}
       demo={demo}
-      demoFrame={demoVideo ? "/demo_service.jpg" : null}
+      demoFrame={demo ? demoFrameSrc : null}
     />
   );
 
@@ -528,21 +536,21 @@ export default function App() {
             {module === "employee" && (
               <button
                 className="btn btn-ghost"
-                onClick={() => setModal("employees")}
+                onClick={() => demo ? notify("Demo mode — employee management requires a running backend.", "info") : setModal("employees")}
               >
                 <IconUsers size={15} /> Employees
               </button>
             )}
             <button
               className="btn btn-ghost"
-              onClick={() => setModal("settings")}
+              onClick={() => demo ? notify("Demo mode — settings require a running backend.", "info") : setModal("settings")}
               disabled={!defaults}
             >
               <IconSettings size={15} /> Settings
             </button>
             <button
               className="btn btn-ghost"
-              onClick={() => setModal("history")}
+              onClick={() => demo ? notify("Demo mode — history requires a running backend.", "info") : setModal("history")}
             >
               <IconHistory size={15} /> History
             </button>
@@ -588,6 +596,7 @@ export default function App() {
             videoPanel={videoPanel}
             exportId={exportId}
             demo={demo}
+            onOverviewSelect={onOverviewSelect}
           />
         ) : (
           <ParkingDashboard
