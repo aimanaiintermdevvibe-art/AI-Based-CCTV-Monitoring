@@ -11,7 +11,7 @@ const BADGE = {
   loading: "bg-[#fff4d6] text-[#8a6100]",
 };
 
-export default function VideoPanel({ imgRef, session, progress, fps, source, video, hasFrame, title }) {
+export default function VideoPanel({ imgRef, session, progress, fps, source, video, hasFrame, title, demo, demoFrame }) {
   const status = session?.status;
   let badge = null;
   if (status === "loading" || status === "starting") badge = ["loading", "Preparing"];
@@ -48,11 +48,13 @@ export default function VideoPanel({ imgRef, session, progress, fps, source, vid
       </header>
       <div className="relative w-full bg-[#0b1324]" style={{ aspectRatio: "16 / 9" }}>
         <img ref={imgRef} alt="Annotated video" className={`absolute inset-0 w-full h-full object-contain ${showFrame ? "" : "hidden"}`} />
-        {!showFrame && (
+        {!showFrame && demo && demoFrame ? (
+          <img src={demoFrame} alt="Analysis preview" className="absolute inset-0 w-full h-full object-contain" />
+        ) : !showFrame && (
           <div className="absolute inset-0 flex items-center justify-center">
             {source === "file" && video ? (
               <>
-                <img src={thumbUrl(video.id)} alt="" className="absolute inset-0 w-full h-full object-contain opacity-45" />
+                <img src={demo && video.thumb ? video.thumb : thumbUrl(video.id)} alt="" className="absolute inset-0 w-full h-full object-contain opacity-45" />
                 <div className="relative text-center px-6 text-white">
                   <IconFilm size={30} className="mx-auto opacity-80" />
                   <div className="mt-2 text-[15px] font-semibold">{video.name}</div>

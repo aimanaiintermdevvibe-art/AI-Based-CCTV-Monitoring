@@ -11,6 +11,7 @@ import HistoryModal from "./components/HistoryModal.jsx";
 import EmployeesModal from "./components/EmployeesModal.jsx";
 import CameraWall from "./components/CameraWall.jsx";
 import { Toasts } from "./components/ui.jsx";
+import { DEMO_VIDEOS, DEMO_HEALTH, DEMO_VIEW } from "./demoData.js";
 import {
   IconCamera,
   IconCar,
@@ -99,14 +100,21 @@ export default function App() {
   useEffect(() => store("cctv.selected", selected), [selected]);
   useEffect(() => store("cctv.settings", settings), [settings]);
 
+  const [demo, setDemo] = useState(false);
+
   // ---------------------------------------------------------------- loading
   const refreshVideos = useCallback(async () => {
     try {
       setVideos(await api.videos());
-    } catch (e) {
-      notify(`Cannot reach the server: ${e.message}`, "error");
+    } catch {
+      if (!demo) {
+        setDemo(true);
+        setVideos(DEMO_VIDEOS);
+        setHealth(DEMO_HEALTH);
+        setDefaults(DEMO_VIEW.kpis);
+      }
     }
-  }, [notify]);
+  }, [notify, demo]);
 
   useEffect(() => {
     refreshVideos();
@@ -117,6 +125,7 @@ export default function App() {
   }, [refreshVideos]);
 
   useEffect(() => {
+    if (demo) return;
     let stop = false;
     let timer;
     const poll = async () => {
@@ -128,8 +137,10 @@ export default function App() {
         timer = setTimeout(poll, h.models.state === "ready" ? 15000 : 2000);
       } catch {
         if (!stop) {
-          setHealth(null);
-          timer = setTimeout(poll, 3000);
+          setDemo(true);
+          setVideos(DEMO_VIDEOS);
+          setHealth(DEMO_HEALTH);
+          setDefaults(DEMO_VIEW.kpis);
         }
       }
     };
@@ -312,6 +323,8 @@ export default function App() {
     ? Object.values(health.models.errors || {})
     : [];
 
+  const demoVideo = demo && video ? { ...video, thumb: video.thumb } : null;
+
   const videoPanel = (
     <VideoPanel
       imgRef={imgRef}
@@ -322,6 +335,8 @@ export default function App() {
       video={video}
       hasFrame={hasFrame}
       title={source === "webcam" ? "Webcam" : video?.name}
+      demo={demo}
+      demoFrame={demoVideo ? "/demo_service.jpg" : null}
     />
   );
 
@@ -562,9 +577,10 @@ export default function App() {
           <CameraWall onOpen={replay} notify={notify} />
         ) : sessionModule === "employee" ? (
           <EmployeeDashboard
-            view={view}
+            view={demo ? DEMO_VIEW : view}
             videoPanel={videoPanel}
             exportId={exportId}
+            demo={demo}
           />
         ) : (
           <ParkingDashboard
