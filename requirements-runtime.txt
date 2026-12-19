@@ -1,0 +1,16 @@
+# Runtime dependencies of the released app (no PyTorch / Ultralytics needed:
+# the YOLO models are pre-exported to ONNX).
+numpy
+opencv-python
+onnxruntime
+openvino
+av
+supervision
+trackers
+fastapi
+uvicorn
+websockets
+python-multipart
+fast-plate-ocr
+open-image-models
+pyyaml

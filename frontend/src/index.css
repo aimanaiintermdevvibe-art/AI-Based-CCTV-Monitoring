@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+/* Light, professional banking theme */
+@theme {
+  --color-navy-950: #071a33;
+  --color-navy-900: #0b2342;
+  --color-navy-800: #12325a;
+  --color-navy-700: #1b4373;
+  --color-navy-600: #1e4f8f;
+  --color-navy-500: #2a64ad;
+  --color-navy-50: #eef3fa;
+  --color-gold-500: #c9a227;
+  --color-page: #f3f5f8;
+  --color-line: #e3e8ef;
+  --color-line-soft: #edf1f5;
+  --color-ink: #0f1b2d;
+  --color-ink-2: #4a5a70;
+  --color-muted: #8794a7;
+  --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: Consolas, "Cascadia Mono", "Courier New", monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #c9d2dd transparent;
+}
+
+/* ------------------------------------------------------------------ cards */
+.card {
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(15, 27, 45, 0.04);
+}
+.card-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.card-sub {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+/* ---------------------------------------------------------------- buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid var(--color-line);
+  background: #fff;
+  color: var(--color-ink-2);
+  transition: background 0.15s, border-color 0.15s, color 0.15s, opacity 0.15s;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.btn:hover:not(:disabled) {
+  background: #f6f8fb;
+  border-color: #cfd7e2;
+  color: var(--color-ink);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn-ghost {
+  border-color: transparent;
+  background: transparent;
+}
+.btn-primary {
+  background: var(--color-navy-600);
+  border-color: var(--color-navy-600);
+  color: #fff;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-navy-700);
+  border-color: var(--color-navy-700);
+  color: #fff;
+}
+.btn-danger {
+  background: #c62f2f;
+  border-color: #c62f2f;
+  color: #fff;
+}
+.btn-danger:hover:not(:disabled) {
+  background: #a92626;
+  border-color: #a92626;
+  color: #fff;
+}
+.btn-sm {
+  height: 28px;
+  padding: 0 9px;
+  font-size: 12px;
+}
+
+.seg {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 9px;
+  background: #eef1f5;
+  border: 1px solid var(--color-line);
+}
+.seg > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-ink-2);
+}
+.seg > button[aria-pressed="true"] {
+  background: #fff;
+  color: var(--color-navy-700);
+  box-shadow: 0 1px 2px rgba(15, 27, 45, 0.1);
+}
+.seg > button:disabled {
+  opacity: 0.5;
+}
+
+.input {
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--color-line);
+  background: #fff;
+  color: var(--color-ink);
+  padding: 0 10px;
+  font-size: 13px;
+  outline: none;
+}
+.input:focus {
+  border-color: var(--color-navy-500);
+  box-shadow: 0 0 0 3px rgba(42, 100, 173, 0.12);
+}
+
+/* -------------------------------------------------------------- data text */
+.num {
+  font-variant-numeric: tabular-nums;
+}
+.legend-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+}
+
+/* ------------------------------------------------------------- animation */
+.fade-in {
+  animation: fadein 0.25s ease-out;
+}
+@keyframes fadein {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.live-dot {
+  animation: pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}

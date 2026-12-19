@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+
+# Build output
+frontend/dist/
+backend/static/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# Large binary / data directories (not for git)
+models/
+data/
+dist/
+samples_raw/
+
+# Runtime artifacts
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.mp4
+*.avi
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+
+# Environment
+.env
+.env.local

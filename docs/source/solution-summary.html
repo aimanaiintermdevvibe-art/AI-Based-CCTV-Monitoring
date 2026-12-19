@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI-Based CCTV Monitoring - Solution Summary</title>
+<style>
+  @page {
+    size: A4;
+    margin: 12mm 14mm 14mm 14mm;
+    @bottom-left { content: "AI-Based CCTV Monitoring · Solution Summary"; font: 8pt 'Segoe UI', Arial, sans-serif; color: #7A8898; }
+    @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt 'Segoe UI', Arial, sans-serif; color: #7A8898; }
+  }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 9pt; line-height: 1.42; color: #1E2A36; }
+
+  .hero { background: #1F3A5F; color: #fff; border-radius: 2.5mm; padding: 5mm 7mm 4.5mm 7mm; margin-bottom: 3mm; border-bottom: 2mm solid #0E7C86; }
+  .hero .eyebrow { font-size: 8pt; letter-spacing: .2em; font-weight: 600; color: #9CC9CF; }
+  .hero h1 { font-size: 20pt; margin: .8mm 0 .8mm 0; line-height: 1.15; }
+  .hero p { margin: 0; color: #DCE6F1; font-size: 9.8pt; }
+
+  h2 { font-size: 11.5pt; color: #1F3A5F; margin: 3.4mm 0 1.8mm 0; padding-bottom: .9mm; border-bottom: 1.5px solid #0E7C86; break-after: avoid; }
+  h2 .num { color: #0E7C86; margin-right: 1.6mm; }
+  p { margin: 0 0 1.6mm 0; }
+  ul { margin: 0; padding-left: 4.5mm; }
+  li { margin-bottom: .4mm; }
+  strong { color: #142636; }
+  .newpage { break-before: page; }
+  .first { margin-top: 0; }
+
+  .chips { display: flex; gap: 2mm; flex-wrap: wrap; margin: .8mm 0 0 0; }
+  .chip { background: #EEF7F8; border: 1px solid #BFE0E3; color: #0B5F67; border-radius: 10px; padding: .5mm 2.6mm; font-size: 8pt; font-weight: 600; }
+
+  .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm; }
+  .box { border: 1px solid #D5DEE8; border-radius: 2mm; padding: 2.3mm 3mm; background: #F5F8FB; break-inside: avoid; }
+  .box h4 { margin: 0 0 1mm 0; font-size: 9.6pt; }
+  .box.emp { border-top: 3px solid #2B6CB0; }
+  .box.emp h4 { color: #1E4E8C; }
+  .box.park { border-top: 3px solid #2F855A; }
+  .box.park h4 { color: #22643F; }
+  .box ul { font-size: 8.7pt; }
+  .strip { margin-top: 2.2mm; border: 1px solid #D5DEE8; border-radius: 2mm; padding: 1.8mm 3mm; font-size: 8.7pt; background: #fff; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 8.5pt; margin: 0 0 1.2mm 0; }
+  th { background: #1F3A5F; color: #fff; text-align: left; font-weight: 600; padding: 1.3mm 2.2mm; }
+  td { padding: 1.1mm 2.2mm; border-bottom: 1px solid #D5DEE8; vertical-align: top; }
+  tbody tr:nth-child(even) td { background: #F7F9FC; }
+  td.k { font-weight: 600; color: #142636; white-space: nowrap; }
+  tr.total td { font-weight: 700; background: #EEF3F8 !important; color: #1F3A5F; }
+  .small { font-size: 8.2pt; color: #5B6B7B; margin: 0; }
+
+  .tbc { border: 1.5px dashed #A9B8C8; border-radius: 2mm; padding: 2.4mm 4mm; color: #8696A7; font-size: 9pt; }
+
+  figure { margin: .5mm 0 1.5mm 0; break-inside: avoid; text-align: center; }
+  figure svg { width: 100%; height: auto; display: block; margin: 0 auto; }
+  figure.arch svg { max-width: 93%; }
+  figure.dash svg { max-width: 64%; }
+  figcaption { font-size: 8pt; color: #5B6B7B; margin-top: .8mm; }
+  figcaption b { color: #1F3A5F; }
+
+  svg text { font-family: 'Segoe UI', Arial, sans-serif; }
+  .t-b { font-size: 11px; font-weight: 600; }
+  .t-s { font-size: 9px; }
+  .t-m { font-size: 10px; }
+  .t-g { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; }
+  .t-e { font-size: 9.5px; }
+  .t-b:not([fill]), .t-m:not([fill]) { fill: #1E2A36; }
+  .t-s:not([fill]), .t-e:not([fill]) { fill: #4A5A6A; }
+  .edge { stroke: #5B6B7B; stroke-width: 1.4; fill: none; marker-end: url(#ah); }
+  .edge2 { stroke: #5B6B7B; stroke-width: 1.4; fill: none; marker-end: url(#ah); marker-start: url(#ah); }
+  .edge2s { stroke: #5B6B7B; stroke-width: 1.3; fill: none; marker-end: url(#ahs); marker-start: url(#ahs); }
+  .edge-s { stroke: #5B6B7B; stroke-width: 1.3; fill: none; marker-end: url(#ahs); }
+  .line { stroke: #5B6B7B; stroke-width: 1.4; fill: none; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5B6B7B"/>
+    </marker>
+    <marker id="ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5B6B7B"/>
+    </marker>
+  </defs>
+</svg>
+
+<!-- ================= PAGE 1 ================= -->
+<div class="hero">
+  <div class="eyebrow">PROOF OF CONCEPT · SOLUTION SUMMARY</div>
+  <h1>AI-Based CCTV Monitoring</h1>
+  <p>Architecture, workflow and AI models for employee activity and parking area monitoring</p>
+</div>
+
+<h2 class="first"><span class="num">1</span>Overview</h2>
+<p>A proof of concept that turns CCTV footage into structured information for employee activity and parking monitoring. It works on an uploaded recorded video or a live webcam and shows results on a web dashboard with live annotated video, bounding boxes, activity logs and statistics. Only pretrained, open-source AI models are used; no custom training is needed.</p>
+<div class="chips">
+  <span class="chip">Pretrained models</span>
+  <span class="chip">Runs on a standard CPU</span>
+  <span class="chip">Offline capable</span>
+  <span class="chip">Video upload + live webcam</span>
+  <span class="chip">Pakistani number plates</span>
+</div>
+
+<h2><span class="num">2</span>Features</h2>
+<div class="cols2">
+  <div class="box emp">
+    <h4>Employee Activity Monitoring</h4>
+    <ul>
+      <li>Person detection and tracking with persistent IDs</li>
+      <li>Activity detection: sitting, standing, walking, idle</li>
+      <li>Workstation presence and absence, with away durations</li>
+      <li>Statistics: time per activity, desk utilisation, timeline</li>
+    </ul>
+  </div>
+  <div class="box park">
+    <h4>Parking Area Monitoring</h4>
+    <ul>
+      <li>Vehicle detection and tracking (car, bike, bus, truck)</li>
+      <li>Number plate recognition (ANPR) for Pakistani plates</li>
+      <li>Entry / exit records with timestamps and parked time</li>
+      <li>Parking slot occupancy: free, occupied, occupancy %</li>
+    </ul>
+  </div>
+</div>
+<div class="strip"><strong>Inputs:</strong> recorded video upload (MP4 / AVI / MOV) and live webcam. &nbsp;<strong>Dashboard:</strong> live annotated video, KPI cards, charts, timeline, event logs, entry/exit records, zone editor, CSV export.</div>
+
+<h2><span class="num">3</span>System Architecture</h2>
+<figure class="arch">
+  <svg viewBox="0 0 720 468" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="System architecture diagram">
+    <!-- Presentation layer -->
+    <rect x="10" y="8" width="700" height="86" rx="10" fill="#EAF2FB" stroke="#2B6CB0" stroke-width="1.3"/>
+    <text x="24" y="27" class="t-g" fill="#2B6CB0">PRESENTATION LAYER · WEB DASHBOARD (BROWSER)</text>
+    <g fill="#FFFFFF" stroke="#8FB0D6" stroke-width="1">
+      <rect x="24" y="36" width="104" height="48" rx="6"/>
+      <rect x="137.6" y="36" width="104" height="48" rx="6"/>
+      <rect x="251.2" y="36" width="104" height="48" rx="6"/>
+      <rect x="364.8" y="36" width="104" height="48" rx="6"/>
+      <rect x="478.4" y="36" width="104" height="48" rx="6"/>
+      <rect x="592" y="36" width="104" height="48" rx="6"/>
+    </g>
+    <g text-anchor="middle">
+      <text x="76" y="56" class="t-b">Source Control</text><text x="76" y="71" class="t-s">upload · webcam</text>
+      <text x="189.6" y="56" class="t-b">Live Video View</text><text x="189.6" y="71" class="t-s">annotated stream</text>
+      <text x="303.2" y="56" class="t-b">KPI Cards</text><text x="303.2" y="71" class="t-s">live statistics</text>
+      <text x="416.8" y="56" class="t-b">Charts</text><text x="416.8" y="71" class="t-s">timeline · trends</text>
+      <text x="530.4" y="56" class="t-b">Event Logs</text><text x="530.4" y="71" class="t-s">records · CSV export</text>
+      <text x="644" y="56" class="t-b">Zone Editor</text><text x="644" y="71" class="t-s">desks · slots · gate</text>
+    </g>
+    <!-- Browser <-> backend -->
+    <line x1="110" y1="96" x2="110" y2="135" class="edge"/>
+    <text x="118" y="112" class="t-e">Video upload, zones,</text>
+    <text x="118" y="124" class="t-e">export (HTTP / REST)</text>
+    <line x1="360" y1="97" x2="360" y2="135" class="edge2"/>
+    <text x="368" y="108" class="t-e">Webcam frames ↓</text>
+    <text x="368" y="119" class="t-e">Events &amp; statistics ↑</text>
+    <text x="368" y="130" class="t-e">(WebSocket)</text>
+    <line x1="610" y1="135" x2="610" y2="97" class="edge"/>
+    <text x="618" y="112" class="t-e">Annotated video</text>
+    <text x="618" y="124" class="t-e">(MJPEG stream)</text>
+    <!-- Application layer -->
+    <rect x="10" y="138" width="700" height="228" rx="10" fill="#F4F6F9" stroke="#1F3A5F" stroke-width="1.3"/>
+    <text x="24" y="157" class="t-g" fill="#1F3A5F">APPLICATION LAYER · BACKEND SERVER (PYTHON · FASTAPI)</text>
+    <rect x="24" y="166" width="672" height="34" rx="7" fill="#FFFFFF" stroke="#9FB3C8"/>
+    <text x="36" y="187" class="t-b">API &amp; Streaming</text>
+    <g fill="#EEF3F8" stroke="#C3D1DF">
+      <rect x="150" y="174" width="100" height="18" rx="9"/>
+      <rect x="258" y="174" width="100" height="18" rx="9"/>
+      <rect x="366" y="174" width="100" height="18" rx="9"/>
+      <rect x="474" y="174" width="100" height="18" rx="9"/>
+      <rect x="582" y="174" width="100" height="18" rx="9"/>
+    </g>
+    <g text-anchor="middle" class="t-m">
+      <text x="200" y="186.5">REST API</text>
+      <text x="308" y="186.5">Session Manager</text>
+      <text x="416" y="186.5">WebSocket Hub</text>
+      <text x="524" y="186.5">MJPEG Stream</text>
+      <text x="632" y="186.5">Upload Storage</text>
+    </g>
+    <line x1="110" y1="202" x2="110" y2="238" class="edge"/>
+    <text x="118" y="211.5" class="t-e">video frames</text>
+    <line x1="616" y1="238" x2="616" y2="202" class="edge"/>
+    <text x="608" y="211.5" class="t-e" text-anchor="end">annotated frames · events · statistics</text>
+    <!-- Engine -->
+    <rect x="24" y="216" width="672" height="140" rx="8" fill="#FFFFFF" stroke="#0E7C86" stroke-width="1.2" stroke-dasharray="5 3"/>
+    <text x="360" y="232" class="t-g" fill="#0E7C86" text-anchor="middle">AI PROCESSING ENGINE · ONE WORKER PER SESSION</text>
+    <g fill="#E7F5F6" stroke="#0E7C86" stroke-width="1">
+      <rect x="36" y="240" width="112" height="46" rx="6"/>
+      <rect x="170" y="240" width="112" height="46" rx="6"/>
+      <rect x="304" y="240" width="112" height="46" rx="6"/>
+      <rect x="438" y="240" width="112" height="46" rx="6"/>
+      <rect x="572" y="240" width="112" height="46" rx="6"/>
+    </g>
+    <g text-anchor="middle">
+      <text x="92" y="259" class="t-b">Frame Scheduler</text><text x="92" y="274" class="t-s">~8–10 fps analysed</text>
+      <text x="226" y="259" class="t-b">Detector</text><text x="226" y="274" class="t-s">YOLO · OpenVINO</text>
+      <text x="360" y="259" class="t-b">Tracker</text><text x="360" y="274" class="t-s">ByteTrack · IDs</text>
+      <text x="494" y="259" class="t-b">Analytics</text><text x="494" y="274" class="t-s">employee · parking</text>
+      <text x="628" y="259" class="t-b">Annotator</text><text x="628" y="274" class="t-s">overlays · events</text>
+    </g>
+    <line x1="148" y1="263" x2="169" y2="263" class="edge-s"/>
+    <line x1="282" y1="263" x2="303" y2="263" class="edge-s"/>
+    <line x1="416" y1="263" x2="437" y2="263" class="edge-s"/>
+    <line x1="550" y1="263" x2="571" y2="263" class="edge-s"/>
+    <path d="M494 286 V292 H195 V297" stroke="#0E7C86" stroke-width="1" fill="none" stroke-dasharray="3 2"/>
+    <path d="M494 286 V292 H525 V297" stroke="#0E7C86" stroke-width="1" fill="none" stroke-dasharray="3 2"/>
+    <rect x="36" y="298" width="318" height="50" rx="6" fill="#EAF2FB" stroke="#2B6CB0"/>
+    <rect x="366" y="298" width="318" height="50" rx="6" fill="#E9F6EE" stroke="#2F855A"/>
+    <g text-anchor="middle">
+      <text x="195" y="314" class="t-b" fill="#1E4E8C">Employee Activity Module</text>
+      <text x="195" y="328" class="t-s">pose keypoints → sitting · standing · walking · idle</text>
+      <text x="195" y="341" class="t-s">workstation zones → presence / absence · statistics</text>
+      <text x="525" y="314" class="t-b" fill="#22643F">Parking &amp; ANPR Module</text>
+      <text x="525" y="328" class="t-s">plate detection → OCR → Pakistan format check → vote</text>
+      <text x="525" y="341" class="t-s">gate line → entry / exit · slot zones → occupancy</text>
+    </g>
+    <!-- Backend <-> data -->
+    <line x1="200" y1="368" x2="200" y2="388" class="edge2s"/>
+    <line x1="520" y1="368" x2="520" y2="388" class="edge2s"/>
+    <!-- Data layer -->
+    <rect x="10" y="390" width="700" height="72" rx="10" fill="#F0F7F2" stroke="#2F855A" stroke-width="1.3"/>
+    <text x="24" y="408" class="t-g" fill="#2F855A">MODEL &amp; DATA LAYER · STORED LOCALLY</text>
+    <g fill="#FFFFFF" stroke="#9CCBAE">
+      <rect x="24" y="416" width="160" height="38" rx="6"/>
+      <rect x="194.67" y="416" width="160" height="38" rx="6"/>
+      <rect x="365.33" y="416" width="160" height="38" rx="6"/>
+      <rect x="536" y="416" width="160" height="38" rx="6"/>
+    </g>
+    <g text-anchor="middle">
+      <text x="104" y="431" class="t-b">Model Store</text><text x="104" y="445" class="t-s">YOLO · plate detector · OCR</text>
+      <text x="274.67" y="431" class="t-b">Event Store</text><text x="274.67" y="445" class="t-s">SQLite database</text>
+      <text x="445.33" y="431" class="t-b">Zone Configurations</text><text x="445.33" y="445" class="t-s">JSON per video / camera</text>
+      <text x="616" y="431" class="t-b">Results Cache</text><text x="616" y="445" class="t-s">session replay · exports</text>
+    </g>
+  </svg>
+  <figcaption><b>Figure 1</b> — System architecture</figcaption>
+</figure>
+
+<!-- ================= PAGE 2 ================= -->
+<section class="newpage">
+  <h2 class="first"><span class="num">4</span>Processing Workflow</h2>
+  <figure>
+    <svg viewBox="0 0 720 232" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Processing workflow diagram">
+      <rect x="8" y="58" width="100" height="104" rx="8" fill="#F4F6F9" stroke="#9FB3C8"/>
+      <text x="58" y="78" text-anchor="middle" class="t-b">Input</text>
+      <rect x="18" y="88" width="80" height="24" rx="12" fill="#FFFFFF" stroke="#C3D1DF"/>
+      <rect x="18" y="122" width="80" height="24" rx="12" fill="#FFFFFF" stroke="#C3D1DF"/>
+      <text x="58" y="104" text-anchor="middle" class="t-m">Upload video</text>
+      <text x="58" y="138" text-anchor="middle" class="t-m">Webcam</text>
+      <line x1="108" y1="110" x2="122" y2="110" class="edge"/>
+      <g fill="#E7F5F6" stroke="#0E7C86">
+        <rect x="124" y="80" width="96" height="60" rx="6"/>
+        <rect x="236" y="80" width="96" height="60" rx="6"/>
+        <rect x="348" y="80" width="96" height="60" rx="6"/>
+      </g>
+      <g text-anchor="middle">
+        <text x="172" y="106" class="t-b">Scheduler</text><text x="172" y="122" class="t-s">~8–10 fps analysed</text>
+        <text x="284" y="106" class="t-b">Detection</text><text x="284" y="122" class="t-s">YOLO · OpenVINO</text>
+        <text x="396" y="106" class="t-b">Tracking</text><text x="396" y="122" class="t-s">ByteTrack IDs</text>
+      </g>
+      <line x1="220" y1="110" x2="234" y2="110" class="edge"/>
+      <line x1="332" y1="110" x2="346" y2="110" class="edge"/>
+      <path d="M444 110 H453 V58 H464" class="edge"/>
+      <path d="M453 110 V162 H464" class="edge"/>
+      <rect x="466" y="18" width="130" height="80" rx="6" fill="#EAF2FB" stroke="#2B6CB0"/>
+      <rect x="466" y="122" width="130" height="80" rx="6" fill="#E9F6EE" stroke="#2F855A"/>
+      <g text-anchor="middle">
+        <text x="531" y="38" class="t-b" fill="#1E4E8C">Employee module</text>
+        <text x="531" y="54" class="t-s">pose keypoints →</text>
+        <text x="531" y="67" class="t-s">sit · stand · walk · idle</text>
+        <text x="531" y="80" class="t-s">desk presence &amp; statistics</text>
+        <text x="531" y="142" class="t-b" fill="#22643F">Parking module</text>
+        <text x="531" y="158" class="t-s">plate detection → OCR →</text>
+        <text x="531" y="171" class="t-s">Pakistan check · voting</text>
+        <text x="531" y="184" class="t-s">entry / exit · occupancy</text>
+      </g>
+      <path d="M596 58 H606 V110 H618" class="edge"/>
+      <path d="M596 162 H606 V110" class="line"/>
+      <rect x="620" y="70" width="92" height="80" rx="6" fill="#FFFFFF" stroke="#9FB3C8"/>
+      <g text-anchor="middle">
+        <text x="666" y="90" class="t-b">Output</text>
+        <text x="666" y="106" class="t-s">events → SQLite</text>
+        <text x="666" y="119" class="t-s">annotated video</text>
+        <text x="666" y="132" class="t-s">live KPIs &amp; logs</text>
+      </g>
+      <path d="M666 150 V222 H172 V142" class="edge"/>
+      <text x="420" y="215" text-anchor="middle" class="t-e">next frame · repeats until the video or webcam stops, then: session summary · replay · CSV export</text>
+    </svg>
+    <figcaption><b>Figure 2</b> — Frame-by-frame processing workflow (blue: employee module, green: parking module)</figcaption>
+  </figure>
+
+  <h2><span class="num">5</span>AI Models &amp; Libraries</h2>
+  <table>
+    <thead><tr><th style="width:23%">Component</th><th style="width:40%">Model / library</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Person detection + pose</td><td>Ultralytics YOLO26n-pose (fallback: YOLO11n-pose)</td><td>Person boxes plus 17 body keypoints</td></tr>
+      <tr><td class="k">Vehicle detection</td><td>Ultralytics YOLO26n (fallback: YOLO11n)</td><td>Car, motorcycle, bus, truck</td></tr>
+      <tr><td class="k">Tracking</td><td>ByteTrack (via Supervision)</td><td>Persistent IDs across frames</td></tr>
+      <tr><td class="k">Plate detection</td><td>YOLO-based plate detector (fast-alpr), ONNX</td><td>Locates the plate on each vehicle</td></tr>
+      <tr><td class="k">Plate reading (OCR)</td><td>fast-plate-ocr, with PaddleOCR as alternative</td><td>Reads plate characters</td></tr>
+      <tr><td class="k">Zones &amp; overlays</td><td>Supervision</td><td>Desk and slot zones, gate line, drawing</td></tr>
+      <tr><td class="k">Inference runtime</td><td>OpenVINO, ONNX Runtime</td><td>Fast inference on Intel CPUs, no GPU</td></tr>
+      <tr><td class="k">Video processing</td><td>OpenCV</td><td>Decode, resize, crop, encode</td></tr>
+    </tbody>
+  </table>
+  <p class="small">All models are pretrained; none are trained for this PoC. Small ("nano") variants are used for CPU speed; the final choice follows a speed benchmark.</p>
+
+  <h2><span class="num">6</span>How the Analysis Works</h2>
+  <div class="cols2">
+    <div class="box emp">
+      <h4>Employee activity</h4>
+      <ul>
+        <li><strong>Sitting:</strong> knees bent, or legs hidden at a desk zone</li>
+        <li><strong>Standing:</strong> legs straight, upright, little movement</li>
+        <li><strong>Walking:</strong> body moves faster than a set threshold</li>
+        <li><strong>Idle:</strong> almost no movement for more than T seconds</li>
+        <li><strong>Presence:</strong> desk zone occupied ≥ 2 s; else Away</li>
+        <li><strong>Smoothing:</strong> a state must hold ~1 s to change</li>
+      </ul>
+    </div>
+    <div class="box park">
+      <h4>ANPR &amp; parking</h4>
+      <ul>
+        <li><strong>Plate reading:</strong> vehicle crop → plate detection → OCR</li>
+        <li><strong>Pakistan check:</strong> drop province/Urdu text, check format</li>
+        <li><strong>Corrections:</strong> look-alikes fixed (O/0, I/1, S/5, B/8)</li>
+        <li><strong>Voting:</strong> several frames give one stable plate</li>
+        <li><strong>Entry / exit:</strong> gate-line crossing with time and plate</li>
+        <li><strong>Occupancy:</strong> slot ≥ 40% covered for ≥ 2 s</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2><span class="num">7</span>Technology Stack</h2>
+  <table>
+    <tbody>
+      <tr><td class="k" style="width:13%">Backend</td><td style="width:37%">Python 3.12, FastAPI, Uvicorn</td><td class="k" style="width:15%">Frontend</td><td>React (Vite), Tailwind CSS, Recharts</td></tr>
+      <tr><td class="k">Real-time</td><td>WebSocket, MJPEG video stream</td><td class="k">Computer vision</td><td>OpenCV, Supervision</td></tr>
+      <tr><td class="k">AI runtime</td><td>Ultralytics YOLO, OpenVINO, ONNX Runtime</td><td class="k">Storage</td><td>SQLite, JSON configs, local files</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ================= PAGE 3 ================= -->
+<section class="newpage">
+  <h2 class="first"><span class="num">8</span>Dashboard</h2>
+  <figure class="dash">
+    <svg viewBox="0 0 720 450" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dashboard layout mock-up">
+      <rect x="0" y="0" width="720" height="450" rx="10" fill="#0F172A"/>
+      <path d="M10 0 H710 A10 10 0 0 1 720 10 V40 H0 V10 A10 10 0 0 1 10 0 Z" fill="#16213A"/>
+      <text x="16" y="25.5" font-size="13" font-weight="700" fill="#E2E8F0">AI CCTV Monitoring</text>
+      <rect x="190" y="9" width="150" height="24" rx="12" fill="#0E7C86"/>
+      <text x="265" y="25" text-anchor="middle" font-size="10.5" fill="#FFFFFF">Employee Monitoring</text>
+      <rect x="348" y="9" width="140" height="24" rx="12" fill="none" stroke="#334155"/>
+      <text x="418" y="25" text-anchor="middle" font-size="10.5" fill="#94A3B8">Parking Monitoring</text>
+      <circle cx="612" cy="21" r="4" fill="#22C55E"/>
+      <text x="622" y="25" font-size="10" fill="#CBD5E1">Live · 11 fps</text>
+      <rect x="10" y="48" width="700" height="30" rx="6" fill="#1E293B"/>
+      <text x="22" y="67" font-size="10" fill="#94A3B8">Source:</text>
+      <circle cx="74" cy="63.5" r="5" fill="#0E7C86"/>
+      <text x="84" y="67" font-size="10" fill="#E2E8F0">Upload video</text>
+      <circle cx="162" cy="63.5" r="5" fill="none" stroke="#94A3B8"/>
+      <text x="172" y="67" font-size="10" fill="#CBD5E1">Webcam</text>
+      <rect x="470" y="53" width="80" height="20" rx="4" fill="#334155"/>
+      <text x="510" y="66.5" text-anchor="middle" font-size="9.5" fill="#E2E8F0">Choose file</text>
+      <rect x="558" y="53" width="66" height="20" rx="4" fill="#0E7C86"/>
+      <text x="591" y="66.5" text-anchor="middle" font-size="9.5" fill="#FFFFFF">▶ Start</text>
+      <rect x="632" y="53" width="66" height="20" rx="4" fill="#475569"/>
+      <text x="665" y="66.5" text-anchor="middle" font-size="9.5" fill="#FFFFFF">■ Stop</text>
+      <rect x="10" y="86" width="470" height="220" rx="6" fill="#020617" stroke="#334155"/>
+      <text x="20" y="102" font-size="9" fill="#64748B">CAM-01 · Office</text>
+      <polygon points="36,205 205,196 222,294 28,298" fill="#0E7C86" fill-opacity="0.12" stroke="#2DD4BF" stroke-dasharray="5 3"/>
+      <text x="40" y="290" font-size="9" fill="#5EEAD4">Desk 1 · Present</text>
+      <polygon points="262,198 444,192 462,294 252,296" fill="#B7791F" fill-opacity="0.10" stroke="#F59E0B" stroke-dasharray="5 3"/>
+      <text x="268" y="290" font-size="9" fill="#FCD34D">Desk 2 · Away</text>
+      <circle cx="125" cy="158" r="12" fill="#475569"/>
+      <rect x="108" y="172" width="34" height="46" rx="9" fill="#475569"/>
+      <rect x="104" y="214" width="52" height="10" rx="4" fill="#475569"/>
+      <rect x="88" y="132" width="76" height="110" fill="none" stroke="#3B82F6" stroke-width="2"/>
+      <rect x="88" y="118" width="84" height="14" fill="#3B82F6"/>
+      <text x="92" y="128.5" font-size="9" fill="#FFFFFF">ID 3 · Sitting</text>
+      <circle cx="372" cy="128" r="11" fill="#475569"/>
+      <rect x="357" y="141" width="30" height="58" rx="8" fill="#475569"/>
+      <line x1="364" y1="198" x2="356" y2="244" stroke="#475569" stroke-width="8" stroke-linecap="round"/>
+      <line x1="380" y1="198" x2="392" y2="244" stroke="#475569" stroke-width="8" stroke-linecap="round"/>
+      <rect x="340" y="110" width="64" height="142" fill="none" stroke="#F59E0B" stroke-width="2"/>
+      <rect x="340" y="96" width="88" height="14" fill="#F59E0B"/>
+      <text x="344" y="106.5" font-size="9" fill="#111827">ID 5 · Walking</text>
+      <g fill="#1E293B">
+        <rect x="490" y="86" width="105" height="46" rx="6"/>
+        <rect x="605" y="86" width="105" height="46" rx="6"/>
+        <rect x="490" y="142" width="105" height="46" rx="6"/>
+        <rect x="605" y="142" width="105" height="46" rx="6"/>
+      </g>
+      <g font-size="9" fill="#94A3B8">
+        <text x="500" y="102">Desks present</text>
+        <text x="615" y="102">Sitting</text>
+        <text x="500" y="158">Walking</text>
+        <text x="615" y="158">Idle</text>
+      </g>
+      <g font-size="16" font-weight="700" fill="#E2E8F0">
+        <text x="500" y="124">4 / 5</text>
+        <text x="615" y="124">3</text>
+        <text x="500" y="180">1</text>
+        <text x="615" y="180" fill="#F87171">1</text>
+      </g>
+      <rect x="490" y="198" width="220" height="108" rx="6" fill="#1E293B"/>
+      <text x="500" y="214" font-size="9" fill="#94A3B8">Activity share</text>
+      <g transform="rotate(-90 545 262)" fill="none" stroke-width="12">
+        <circle cx="545" cy="262" r="30" stroke="#3B82F6" stroke-dasharray="94.2 188.5" stroke-dashoffset="0"/>
+        <circle cx="545" cy="262" r="30" stroke="#10B981" stroke-dasharray="37.7 188.5" stroke-dashoffset="-94.2"/>
+        <circle cx="545" cy="262" r="30" stroke="#F59E0B" stroke-dasharray="28.3 188.5" stroke-dashoffset="-131.9"/>
+        <circle cx="545" cy="262" r="30" stroke="#EF4444" stroke-dasharray="28.3 188.5" stroke-dashoffset="-160.2"/>
+      </g>
+      <g font-size="9" fill="#CBD5E1">
+        <rect x="598" y="230" width="8" height="8" fill="#3B82F6"/><text x="611" y="237.5">Sitting 50%</text>
+        <rect x="598" y="246" width="8" height="8" fill="#10B981"/><text x="611" y="253.5">Standing 20%</text>
+        <rect x="598" y="262" width="8" height="8" fill="#F59E0B"/><text x="611" y="269.5">Walking 15%</text>
+        <rect x="598" y="278" width="8" height="8" fill="#EF4444"/><text x="611" y="285.5">Idle 15%</text>
+      </g>
+      <rect x="10" y="314" width="700" height="56" rx="6" fill="#1E293B"/>
+      <text x="20" y="329" font-size="9" fill="#94A3B8">Workstation timeline</text>
+      <g font-size="8.5" fill="#CBD5E1">
+        <rect x="560" y="322" width="8" height="8" fill="#0E7C86"/><text x="572" y="329">Present</text>
+        <rect x="612" y="322" width="8" height="8" fill="#475569"/><text x="624" y="329">Away</text>
+        <rect x="656" y="322" width="8" height="8" fill="#DC2626"/><text x="668" y="329">Idle</text>
+      </g>
+      <text x="20" y="345" font-size="9" fill="#CBD5E1">Desk 1</text>
+      <text x="20" y="361" font-size="9" fill="#CBD5E1">Desk 2</text>
+      <rect x="70" y="337" width="230" height="10" fill="#0E7C86"/>
+      <rect x="300" y="337" width="50" height="10" fill="#475569"/>
+      <rect x="350" y="337" width="210" height="10" fill="#0E7C86"/>
+      <rect x="560" y="337" width="40" height="10" fill="#DC2626"/>
+      <rect x="600" y="337" width="100" height="10" fill="#0E7C86"/>
+      <rect x="70" y="353" width="130" height="10" fill="#0E7C86"/>
+      <rect x="200" y="353" width="220" height="10" fill="#475569"/>
+      <rect x="420" y="353" width="190" height="10" fill="#0E7C86"/>
+      <rect x="610" y="353" width="90" height="10" fill="#475569"/>
+      <rect x="10" y="378" width="700" height="64" rx="6" fill="#1E293B"/>
+      <text x="20" y="393" font-size="9" fill="#94A3B8">Event log</text>
+      <rect x="630" y="383" width="70" height="16" rx="3" fill="#334155"/>
+      <text x="665" y="394.5" text-anchor="middle" font-size="8.5" fill="#E2E8F0">Export CSV</text>
+      <g font-family="Consolas, 'Courier New', monospace" font-size="9" fill="#CBD5E1">
+        <text x="20" y="408">10:41:05</text><text x="80" y="408" fill="#5EEAD4">Desk 1</text><text x="130" y="408">Employee present at workstation</text>
+        <text x="20" y="421">10:42:13</text><text x="80" y="421" fill="#FCD34D">Desk 2</text><text x="130" y="421">Employee left workstation</text>
+        <text x="20" y="434">10:42:20</text><text x="80" y="434" fill="#93C5FD">ID 5</text><text x="130" y="434">Standing → Walking</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 3</b> — Dashboard layout (Employee view; the Parking view adds plate records, the entry/exit log and slot occupancy)</figcaption>
+  </figure>
+
+  <h2><span class="num">9</span>Development Roadmap</h2>
+  <table>
+    <thead><tr><th style="width:30%">Phase</th><th>Key activities</th><th style="width:10%">Effort</th></tr></thead>
+    <tbody>
+      <tr><td class="k">P0 · Setup &amp; benchmark</td><td>Environment, models, speed benchmark, demonstration clips</td><td>1 h</td></tr>
+      <tr><td class="k">P1 · Core pipeline</td><td>Inputs, processing worker, tracking, video streaming, event store</td><td>2–3 h</td></tr>
+      <tr><td class="k">P2 · Employee module</td><td>Activity detection, workstation zones, presence, statistics</td><td>3 h</td></tr>
+      <tr><td class="k">P3 · Parking &amp; ANPR module</td><td>Vehicle tracking, plate reading, gate line, slot occupancy</td><td>3 h</td></tr>
+      <tr><td class="k">P4 · Dashboard UI</td><td>Live view, KPI cards, charts, timeline, logs, zone editor, export</td><td>3–4 h</td></tr>
+      <tr><td class="k">P5 · Webcam &amp; tuning</td><td>Browser webcam, threshold tuning, speed optimisation</td><td>2 h</td></tr>
+      <tr><td class="k">P6 · Deployment &amp; demo readiness</td><td>Pre-processed sessions, deployment, backup screen recording</td><td>1–2 h</td></tr>
+      <tr class="total"><td>Total</td><td>Two working days (milestone after P3: both modules working)</td><td>16–18 h</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">10</span>Key Risks &amp; Scope</h2>
+  <table>
+    <thead><tr><th style="width:36%">Risk</th><th>Mitigation</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Limited speed on CPU-only hardware</td><td>OpenVINO, nano models, frame scheduling, pre-processed demo clips</td></tr>
+      <tr><td class="k">Plate misreads on poor footage</td><td>Readable footage, multi-frame voting, Pakistan format check</td></tr>
+      <tr><td class="k">Desks hide legs when people sit</td><td>Workstation-zone fallback and a suitable camera angle</td></tr>
+      <tr><td class="k">Model licensing (Ultralytics: AGPL-3.0)</td><td>Fine for a PoC; production needs a commercial licence or another model</td></tr>
+    </tbody>
+  </table>
+  <p class="small"><strong>Out of scope at this stage:</strong> custom model training, integration with existing CCTV or HR systems, identification of individuals, multi-camera management.</p>
+
+  <h2><span class="num">11</span>Deployment</h2>
+  <div class="tbc">To be confirmed.</div>
+</section>
+
+</body>
+</html>
