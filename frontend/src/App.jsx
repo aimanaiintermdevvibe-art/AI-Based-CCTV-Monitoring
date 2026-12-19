@@ -192,6 +192,10 @@ export default function App() {
 
   // ---------------------------------------------------------------- actions
   const start = async () => {
+    if (demo) {
+      notify("Demo mode — live analysis requires a running backend server.", "info");
+      return;
+    }
     setBusy(true);
     setHasFrame(false);
     try {
@@ -245,6 +249,7 @@ export default function App() {
     const f = e.target.files && e.target.files[0];
     e.target.value = "";
     if (!f) return;
+    if (demo) { notify("Demo mode — uploads require a running backend server.", "info"); return; }
     setUpload(0);
     try {
       const meta = await uploadVideo(f, setUpload);
@@ -262,6 +267,7 @@ export default function App() {
   };
 
   const deleteVideo = async () => {
+    if (demo) { notify("Demo mode — requires a running backend server.", "info"); return; }
     if (!video || video.sample) return;
     if (!window.confirm(`Delete the uploaded video "${video.name}"?`)) return;
     try {
@@ -274,6 +280,7 @@ export default function App() {
   };
 
   const openZones = async () => {
+    if (demo) { notify("Demo mode — zone editing requires a running backend server.", "info"); return; }
     if (source === "file") {
       if (!video) return notify("Choose a video first.", "error");
       setZoneImage(`${thumbUrl(video.id)}?t=${Date.now()}`);
