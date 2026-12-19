@@ -565,8 +565,6 @@ export default function App() {
             view={view}
             videoPanel={videoPanel}
             exportId={exportId}
-            onReplay={replay}
-            notify={notify}
           />
         ) : (
           <ParkingDashboard
