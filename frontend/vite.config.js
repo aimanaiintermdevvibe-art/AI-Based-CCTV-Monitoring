@@ -2,13 +2,11 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
-const isRender = !!process.env.RENDER;
-
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   base: "/",
   build: {
-    outDir: isRender ? "dist" : "../backend/static",
+    outDir: "../backend/static",
     emptyOutDir: true,
     chunkSizeWarningLimit: 1500,
   },
