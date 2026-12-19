@@ -104,28 +104,6 @@ export default function App() {
   const [demoSession, setDemoSession] = useState(null);
   const demoTimerRef = useRef(null);
 
-  const startDemoSim = useCallback(() => {
-    if (demoTimerRef.current) clearInterval(demoTimerRef.current);
-    const steps = 60;
-    let step = 0;
-    setDemoSession({ id: "demo", status: "running", source_type: "file", module, progress: 0, fps: video?.fps || 25 });
-    demoTimerRef.current = setInterval(() => {
-      step++;
-      if (step >= steps) {
-        clearInterval(demoTimerRef.current);
-        demoTimerRef.current = null;
-        setDemoSession((s) => ({ ...s, status: "completed", progress: 1 }));
-      } else {
-        setDemoSession((s) => ({ ...s, progress: step / steps }));
-      }
-    }, 50);
-  }, [module, video]);
-
-  const stopDemoSim = useCallback(() => {
-    if (demoTimerRef.current) { clearInterval(demoTimerRef.current); demoTimerRef.current = null; }
-    setDemoSession((s) => s ? { ...s, status: "stopped" } : null);
-  }, []);
-
   const onOverviewSelect = useCallback((tileId) => {
     const tile = DEMO_OVERVIEW.find((t) => t.id === tileId);
     if (!tile) return;
@@ -188,6 +166,28 @@ export default function App() {
       videos.find((x) => x.sample && x.module === module) || videos[0] || null
     );
   }, [videos, selected, module]);
+
+  const startDemoSim = useCallback(() => {
+    if (demoTimerRef.current) clearInterval(demoTimerRef.current);
+    const steps = 60;
+    let step = 0;
+    setDemoSession({ id: "demo", status: "running", source_type: "file", module, progress: 0, fps: video?.fps || 25 });
+    demoTimerRef.current = setInterval(() => {
+      step++;
+      if (step >= steps) {
+        clearInterval(demoTimerRef.current);
+        demoTimerRef.current = null;
+        setDemoSession((s) => ({ ...s, status: "completed", progress: 1 }));
+      } else {
+        setDemoSession((s) => ({ ...s, progress: step / steps }));
+      }
+    }, 50);
+  }, [module, video]);
+
+  const stopDemoSim = useCallback(() => {
+    if (demoTimerRef.current) { clearInterval(demoTimerRef.current); demoTimerRef.current = null; }
+    setDemoSession((s) => s ? { ...s, status: "stopped" } : null);
+  }, []);
 
   // keep the webcam streaming while a webcam session is running
   useEffect(() => {
