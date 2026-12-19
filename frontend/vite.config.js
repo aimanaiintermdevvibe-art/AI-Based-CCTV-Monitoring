@@ -2,15 +2,13 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
-// When VERCEL is set, build to the default dist/ so Vercel can pick it up.
-// Otherwise build into the backend's static folder for offline single-process use.
-const isVercel = !!process.env.VERCEL;
+const isRender = !!process.env.RENDER;
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   base: "/",
   build: {
-    outDir: isVercel ? "dist" : "../backend/static",
+    outDir: isRender ? "dist" : "../backend/static",
     emptyOutDir: true,
     chunkSizeWarningLimit: 1500,
   },
