@@ -62,7 +62,7 @@ export default function EmployeeDashboard({ view, videoPanel, exportId, demo, on
 
   return (
     <div className="grid gap-4">
-      {demo && <Overview onSelect={onOverviewSelect} />}
+      <Overview onSelect={onOverviewSelect} />
 
       {/* ---- live view + KPIs */}
       <div className="grid gap-4 grid-cols-1 xl:grid-cols-12">
