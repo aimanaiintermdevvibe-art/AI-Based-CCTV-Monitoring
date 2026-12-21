@@ -65,7 +65,7 @@ export default function Overview({ onSelect }) {
       title="Overview"
       sub="All clips in this view, looping. Each follows its own clock. Select one for the large player. Counts are approximate; far people are often missed."
     >
-      <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 grid-cols-1 sm:grid-cols-2">
         {DEMO_OVERVIEW.map((item) => (
           <OverviewTile
             key={item.id}
